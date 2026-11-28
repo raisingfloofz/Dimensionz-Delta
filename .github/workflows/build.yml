@@ -1,4 +1,5 @@
-name: Build Dimensionz DSi
+
+name: Build Dimensionz Delta
 on:
   push:
   workflow_dispatch:
@@ -19,7 +20,7 @@ jobs:
   build:
     needs: portraits
     runs-on: ubuntu-latest
-    container: devkitpro/devkitarm:latest
+    container: devkitpro/devkitarm:20230928
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
@@ -29,10 +30,12 @@ jobs:
       - name: Compile Dimensionz
         run: |
           export PATH="$DEVKITARM/bin:$DEVKITPRO/tools/bin:$PATH"
+          test ! -d "$DEVKITPRO/calico" || { echo "Unexpected Calico runtime"; exit 1; }
           make clean
           make
       - uses: actions/upload-artifact@v4
         with:
-          name: Dimensionz-DSi
+          name: Dimensionz-Delta-v11
           path: Dimensionz.nds
           if-no-files-found: error
+          
