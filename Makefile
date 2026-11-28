@@ -13,9 +13,9 @@ GAME_TITLE := Dimensionz
 GAME_SUBTITLE1 := Personal Chat Diary
 GAME_SUBTITLE2 := Delta Edition
 
-ARCH := -march=armv5te -mtune=arm946e-s -mthumb
+ARCH := -march=armv5te -mtune=arm946e-s -marm
 
-CFLAGS := -g -Wall -O2 $(ARCH)
+CFLAGS := -g -Wall -O1 -fno-strict-aliasing -fno-tree-loop-distribute-patterns $(ARCH)
 CFLAGS += -DARM9 -D__NDS__
 CFLAGS += -I/opt/devkitpro/libnds/include
 CFLAGS += -I/opt/devkitpro/calico/include
